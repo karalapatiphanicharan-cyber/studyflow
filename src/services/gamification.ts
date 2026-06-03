@@ -11,10 +11,11 @@ export const XP_VALUES = {
 };
 
 export const checkAchievements = () => {
-  const { stats, activities } = useProgressStore.getState();
-  const { achievements, unlockAchievement } = useAchievementStore.getState();
-  const { tasks, revisions } = usePlannerStore.getState();
-  const { subjects } = useSubjectStore.getState();
+  const stats = useProgressStore.getState().stats;
+  const unlockAchievement = useAchievementStore.getState().unlockAchievement;
+  const tasks = usePlannerStore.getState().tasks;
+  const revisions = usePlannerStore.getState().revisions;
+  const subjects = useSubjectStore.getState().subjects;
 
   // FIRST_SUBJECT
   if (subjects.length >= 1) unlockAchievement('FIRST_SUBJECT');
@@ -40,7 +41,6 @@ export const checkAchievements = () => {
   if (completedRevisions.length >= 1) unlockAchievement('FIRST_REVISION');
 
   // SUBJECT_FINISHED
-  // Check if any subject has all its tasks completed
   subjects.forEach(subject => {
     const subjectTasks = tasks.filter(t => t.subjectId === subject.id);
     if (subjectTasks.length > 0 && subjectTasks.every(t => t.status === 'Completed')) {
@@ -49,8 +49,13 @@ export const checkAchievements = () => {
   });
 
   // PERFECT_WEEK
-  // Simplified: check if last 7 days had tasks and all were completed
-  // This is a bit complex for a simple check, but we can implement a basic version
+  // Logic: Check if there were any tasks in the last 7 days and all are completed
+  const now = new Date();
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const recentTasks = tasks.filter(t => new Date(t.scheduledDate) >= sevenDaysAgo && new Date(t.scheduledDate) <= now);
+  if (recentTasks.length >= 5 && recentTasks.every(t => t.status === 'Completed')) {
+    unlockAchievement('PERFECT_WEEK');
+  }
 };
 
 export const awardXP = (type: keyof typeof XP_VALUES, description: string) => {
@@ -63,5 +68,6 @@ export const awardXP = (type: keyof typeof XP_VALUES, description: string) => {
     timestamp: new Date().toISOString(),
     xpEarned: amount,
   });
-  checkAchievements();
+  // Check achievements after a short delay to ensure state has updated
+  setTimeout(checkAchievements, 100);
 };

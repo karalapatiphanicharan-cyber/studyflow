@@ -8,6 +8,8 @@ interface ProgressState {
   addXP: (amount: number) => void;
   addActivity: (activity: Activity) => void;
   resetProgress: () => void;
+  setStats: (stats: UserStats) => void;
+  setActivities: (activities: Activity[]) => void;
 }
 
 const XP_LEVELS = [
@@ -64,6 +66,8 @@ export const useProgressStore = create<ProgressState>()(
       addActivity: (activity) =>
         set((state) => ({ activities: [activity, ...state.activities].slice(0, 50) })),
       resetProgress: () => set({ stats: INITIAL_STATS, activities: [] }),
+      setStats: (stats) => set({ stats }),
+      setActivities: (activities) => set({ activities }),
     }),
     {
       name: 'studyflow-progress',

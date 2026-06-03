@@ -11,15 +11,17 @@ interface GlassCardProps {
 export const GlassCard = ({ children, className, hover = true }: GlassCardProps) => {
   return (
     <motion.div
-      whileHover={hover ? { y: -5, transition: { duration: 0.2 } } : {}}
+      whileHover={hover ? { y: -5, scale: 1.01, transition: { duration: 0.3 } } : {}}
       className={cn(
-        "glass rounded-2xl p-6 overflow-hidden relative transition-all duration-300",
+        "glass rounded-[2rem] p-8 overflow-hidden relative",
         className
       )}
     >
-      {/* Subtle glare effect */}
-      <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-white/5 rotate-45 pointer-events-none" />
-      <div className="relative z-10">{children}</div>
+      {/* Premium subtle light leak */}
+      <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/[0.02] blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-white/[0.01] blur-3xl rounded-full pointer-events-none" />
+
+      <div className="relative z-10 h-full">{children}</div>
     </motion.div>
   );
 };
