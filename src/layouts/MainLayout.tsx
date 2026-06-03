@@ -1,7 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../lib/utils';
-import { useSettingsStore } from '../store/useSettingsStore';
 import { useProgressStore } from '../store/useProgressStore';
 
 const navItems = [
@@ -17,22 +16,18 @@ const navItems = [
 ];
 
 export const MainLayout = () => {
-  const { settings } = useSettingsStore();
-  const { stats } = useProgressStore();
+  const stats = useProgressStore((state) => state.stats);
 
   return (
-    <div className={cn(
-      "min-h-screen transition-colors duration-500",
-      settings.theme === 'dark' ? "dark bg-[#050505] text-white" : "bg-[#f8fafc] text-slate-900"
-    )}>
+    <div className="min-h-screen bg-[#050505] text-white">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 bottom-0 w-64 glass border-r z-40 hidden lg:flex flex-col">
         <div className="p-8">
           <div className="flex items-center gap-3 mb-1">
             <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-black text-xl">S</div>
-            <h1 className="text-2xl font-black tracking-tighter">StudyFlow</h1>
+            <h1 className="text-2xl font-black tracking-tighter text-white">StudyFlow</h1>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-primary/40 font-bold ml-11">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold ml-11">
             Student OS
           </p>
         </div>
@@ -63,8 +58,8 @@ export const MainLayout = () => {
                 {stats.level}
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-primary/40 uppercase tracking-wider">Level {stats.level}</p>
-                <p className="text-xs font-black truncate uppercase">{stats.rank}</p>
+                <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider">Level {stats.level}</p>
+                <p className="text-xs font-black truncate uppercase text-white">{stats.rank}</p>
               </div>
             </div>
             <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
@@ -96,7 +91,7 @@ export const MainLayout = () => {
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 glass border-t border-white/10 p-2 z-50 flex justify-around items-center h-16 shadow-2xl">
+      <nav className="lg:hidden fixed bottom-4 left-4 right-4 glass border border-white/10 p-2 z-50 flex justify-around items-center h-16 shadow-2xl rounded-2xl">
         {navItems.slice(0, 5).map((item) => (
           <NavLink
             key={item.path}

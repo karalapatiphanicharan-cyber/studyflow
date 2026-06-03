@@ -8,6 +8,7 @@ interface SubjectState {
   updateSubject: (subject: Subject) => void;
   deleteSubject: (id: string) => void;
   resetSubjects: () => void;
+  setSubjects: (subjects: Subject[]) => void;
 }
 
 export const useSubjectStore = create<SubjectState>()(
@@ -15,7 +16,11 @@ export const useSubjectStore = create<SubjectState>()(
     (set) => ({
       subjects: [],
       addSubject: (subject) =>
-        set((state) => ({ subjects: [...state.subjects, subject] })),
+        set((state) => {
+          // Prevent duplicates by ID
+          if (state.subjects.some(s => s.id === subject.id)) return state;
+          return { subjects: [...state.subjects, subject] };
+        }),
       updateSubject: (updatedSubject) =>
         set((state) => ({
           subjects: state.subjects.map((s) =>
@@ -27,6 +32,7 @@ export const useSubjectStore = create<SubjectState>()(
           subjects: state.subjects.filter((s) => s.id !== id),
         })),
       resetSubjects: () => set({ subjects: [] }),
+      setSubjects: (subjects) => set({ subjects }),
     }),
     {
       name: 'studyflow-subjects',

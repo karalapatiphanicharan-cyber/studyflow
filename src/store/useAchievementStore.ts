@@ -6,6 +6,7 @@ interface AchievementState {
   achievements: Achievement[];
   unlockAchievement: (type: Achievement['type']) => void;
   resetAchievements: () => void;
+  setAchievements: (achievements: Achievement[]) => void;
 }
 
 const INITIAL_ACHIEVEMENTS: Achievement[] = [
@@ -33,6 +34,7 @@ export const useAchievementStore = create<AchievementState>()(
           ),
         })),
       resetAchievements: () => set({ achievements: INITIAL_ACHIEVEMENTS }),
+      setAchievements: (achievements) => set({ achievements }),
     }),
     {
       name: 'studyflow-achievements',
