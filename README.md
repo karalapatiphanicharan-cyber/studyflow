@@ -1,67 +1,344 @@
 # StudyFlow
 
-**Plan Smarter. Study Better. Succeed Faster.**
+### Plan Smarter. Study Better. Succeed Faster.
 
-StudyFlow is a premium, production-ready student productivity and exam preparation platform. It's built to help students manage their academic workload through advanced scheduling, spaced repetition, and a gamified experience.
+StudyFlow is a modern student productivity and exam preparation platform designed to help students organize their studies, generate intelligent study schedules, track progress, manage revisions, analyze productivity, and monitor exam readiness through a beautiful glassmorphism interface.
 
-## ✨ Features
-
--   **Subject Management**: Complete CRUD system for tracking courses, exam dates, and difficulty levels.
--   **Smart Study Planner**: An intelligent algorithm that generates personalized study schedules based on exam dates, difficulty, and your confidence levels.
--   **Spaced Repetition (Revisions)**: Automated revision planning using the 1-3-7 day method to ensure long-term retention.
--   **Real-time Analytics**: Visual insights into study hours, completion rates, and subject distribution using Recharts.
--   **Readiness Dashboard**: A unique preparation score calculated from your tasks, revisions, and confidence.
--   **Gamification (XP & Achievements)**: Earn XP for every task completed, level up your rank, and unlock special achievements.
--   **Liquid Glass UI**: A modern, portfolio-worthy interface with glassmorphism, smooth animations, and full dark/light mode support.
--   **Data Persistence**: All data is stored locally in the browser's LocalStorage. Support for data export/import via JSON.
-
-## 🛠️ Tech Stack
-
--   **Frontend**: React, TypeScript, Vite
--   **Styling**: Tailwind CSS, Framer Motion
--   **State Management**: Zustand (with Persist middleware)
--   **Forms & Validation**: React Hook Form, Zod
--   **Data Visualization**: Recharts
--   **Date Utilities**: date-fns
-
-## 📂 Folder Structure
-
-```text
-src/
-├── components/     # Reusable UI and feature-specific components
-├── pages/          # Core application views (Dashboard, Subjects, etc.)
-├── store/          # Zustand store definitions
-├── services/       # Business logic (Planner algorithm, Gamification)
-├── types/          # TypeScript interfaces
-├── lib/            # Utility functions and shared config
-├── layouts/        # Application layouts
-└── routes/         # React Router configuration
-```
-
-## 🚀 Getting Started
-
-1.  **Clone the repository**
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
-3.  **Start the development server**:
-    ```bash
-    npm run dev
-    ```
-4.  **Build for production**:
-    ```bash
-    npm run build
-    ```
-
-## 📖 Usage Guide
-
--   **Adding Subjects**: Go to the "Subjects" page to add the courses you're studying.
--   **Generating a Plan**: Navigate to the "Study Planner" and click "Generate Plan" to create your schedule.
--   **Tracking Progress**: Mark tasks as complete in the Planner or Dashboard. Revisions will be automatically generated for completed tasks.
--   **Monitoring Readiness**: Check the "Readiness" page to see which subjects need more attention.
--   **Customization**: Toggle between Dark and Light mode in the "Settings" page.
+Built as a fully frontend-powered application, StudyFlow delivers a complete academic planning experience without requiring a backend. All user data is stored locally and persists across sessions.
 
 ---
 
-Built with ❤️ for students who want to excel.
+## Live Demo
+
+🚀 Live Application:
+
+**https://studyflow-pearl.vercel.app**
+
+---
+
+## Screenshots
+
+### Dashboard
+
+Add dashboard screenshot here
+
+### Subject Management
+
+Add subjects page screenshot here
+
+### Study Planner
+
+Add planner screenshot here
+
+### Progress Tracking
+
+Add progress page screenshot here
+
+### Analytics
+
+Add analytics page screenshot here
+
+### Achievements
+
+Add achievements page screenshot here
+
+---
+
+## Features
+
+### Dashboard
+
+* Real-time study statistics
+* Upcoming exam countdowns
+* Study progress overview
+* Activity tracking
+* Productivity insights
+
+### Subject Management
+
+* Add subjects
+* Edit subjects
+* Delete subjects
+* Exam date tracking
+* Difficulty management
+* Confidence level tracking
+
+### Smart Study Planner
+
+* Automatic schedule generation
+* Daily study plans
+* Weekly study plans
+* Subject prioritization
+* Exam-focused planning
+* Confidence-based workload allocation
+
+### Progress Tracking
+
+* Task completion tracking
+* In-progress monitoring
+* Missed task tracking
+* Completion statistics
+* Subject-wise performance
+
+### Revision Planner
+
+* Spaced repetition system
+* Automated revision scheduling
+* Revision completion tracking
+* Long-term retention support
+
+### Readiness Dashboard
+
+* Exam readiness score
+* Subject rankings
+* Performance evaluation
+* Preparation insights
+
+### Analytics
+
+* Study hours trends
+* Weekly productivity analysis
+* Completion statistics
+* Readiness comparisons
+* Visual performance tracking
+
+### Achievement System
+
+* XP progression
+* Achievement badges
+* Milestone rewards
+* Level progression
+
+### Data Management
+
+* LocalStorage persistence
+* Data export
+* Data import
+* Reset functionality
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* React
+* TypeScript
+* Vite
+
+### UI & Styling
+
+* Tailwind CSS
+* ShadCN UI
+* Framer Motion
+
+### State Management
+
+* Zustand
+
+### Forms & Validation
+
+* React Hook Form
+* Zod
+
+### Charts & Analytics
+
+* Recharts
+
+### Utilities
+
+* date-fns
+
+### Deployment
+
+* Vercel
+
+---
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── common/
+│   ├── dashboard/
+│   ├── planner/
+│   ├── analytics/
+│   ├── achievements/
+│   ├── forms/
+│   └── ui/
+│
+├── pages/
+│   ├── Dashboard/
+│   ├── Subjects/
+│   ├── Planner/
+│   ├── Progress/
+│   ├── Revisions/
+│   ├── Readiness/
+│   ├── Analytics/
+│   ├── Achievements/
+│   └── Settings/
+│
+├── store/
+├── hooks/
+├── services/
+├── utils/
+├── constants/
+├── types/
+├── layouts/
+├── routes/
+├── assets/
+└── lib/
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/karalatapiphanicharan-cyber/studyflow.git
+```
+
+Navigate into the project:
+
+```bash
+cd studyflow
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## How It Works
+
+### 1. Create Subjects
+
+Users provide:
+
+* Subject Name
+* Exam Date
+* Difficulty Level
+* Confidence Level
+* Chapters
+* Estimated Study Hours
+
+### 2. Generate Study Plans
+
+StudyFlow generates study schedules based on:
+
+* Exam proximity
+* Subject difficulty
+* User confidence
+* Available study workload
+
+### 3. Track Progress
+
+Students can mark tasks as:
+
+* Completed
+* In Progress
+* Missed
+
+Progress updates instantly throughout the application.
+
+### 4. Complete Revisions
+
+The revision engine schedules spaced repetition sessions to reinforce learning.
+
+### 5. Monitor Readiness
+
+Readiness scores are calculated from:
+
+* Study completion
+* Revision completion
+* Confidence levels
+* Learning progress
+
+---
+
+## Key Highlights
+
+* Fully frontend architecture
+* Local-first design
+* Persistent user data
+* Modern glassmorphism UI
+* Responsive design
+* Dynamic analytics
+* Productivity-focused workflow
+* Portfolio-grade implementation
+
+---
+
+## Future Enhancements
+
+* AI-powered study recommendations
+* Calendar integrations
+* Cloud synchronization
+* Multi-device support
+* Study group collaboration
+* PWA support
+* Notification reminders
+* AI exam preparation assistant
+
+---
+
+## Performance Goals
+
+* Fast page loads
+* Local data persistence
+* Responsive UI
+* Smooth animations
+* Scalable architecture
+* Maintainable codebase
+
+---
+
+## License
+
+MIT License
+
+Feel free to use, modify, and distribute this project.
+
+---
+
+## Author
+
+### Karalapati Phani Charan
+
+B.Tech CSE (Artificial Intelligence & Machine Learning)
+
+Passionate about:
+
+* Software Engineering
+* Artificial Intelligence
+* Machine Learning
+* Full Stack Development
+* Productivity Tools
+
+---
+
+### If you found this project useful, consider giving it a ⭐ on GitHub.
