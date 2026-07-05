@@ -317,14 +317,6 @@ Readiness scores are calculated from:
 
 ---
 
-## License
-
-MIT License
-
-Feel free to use, modify, and distribute this project.
-
----
-
 ## Author
 
 ### Karalapati Phani Charan
